@@ -1,0 +1,105 @@
+<navigation-bar title="培养方案与案例" back="{{true}}" color="#F5F8FF" background="#08111F"></navigation-bar>
+<scroll-view class="scrollarea" scroll-y type="list">
+  <view class="page-shell">
+    <view class="summary-card">
+      <view class="summary-kicker">Implementation Blueprint</view>
+      <view class="summary-title">课程实施方案</view>
+      <view class="summary-desc">
+        课程围绕“岗位能力、项目任务、教学评价”三条线同步设计，让学生能学、能练、能展示、能就业。
+      </view>
+
+      <view class="stats-row">
+        <view class="summary-stat" wx:for="{{summaryStats}}" wx:key="label">
+          <view class="summary-value">{{item.value}}</view>
+          <view class="summary-label">{{item.label}}</view>
+        </view>
+      </view>
+
+      <button class="copy-btn" bindtap="copyOutline">复制答辩摘要</button>
+    </view>
+
+    <view class="section-header">
+      <view class="section-kicker">Four Stages</view>
+      <view class="section-title">四阶段培养路径</view>
+    </view>
+
+    <view class="timeline-panel">
+      <view class="timeline-item" wx:for="{{semesters}}" wx:key="title">
+        <view class="timeline-head">
+          <view>
+            <view class="timeline-stage">{{item.stage}}</view>
+            <view class="timeline-title">{{item.title}}</view>
+          </view>
+          <view class="timeline-progress">{{item.progress}}%</view>
+        </view>
+        <view class="timeline-desc">{{item.desc}}</view>
+        <view class="progress-track">
+          <view class="progress-fill" style="width: {{item.progress}}%;"></view>
+        </view>
+      </view>
+    </view>
+
+    <view class="section-header">
+      <view class="section-kicker">Module Design</view>
+      <view class="section-title">课程模块设计</view>
+    </view>
+
+    <view class="module-tabs">
+      <view
+        wx:for="{{modules}}"
+        wx:key="name"
+        class="module-tab {{activeModuleIndex === index ? 'module-tab-active' : ''}}"
+        data-index="{{index}}"
+        bindtap="switchModule"
+      >
+        {{item.name}}
+      </view>
+    </view>
+
+    <view class="module-card">
+      <view class="module-name">{{activeModule.name}}</view>
+      <view class="module-summary">{{activeModule.summary}}</view>
+      <view class="module-list">
+        <view class="module-item" wx:for="{{activeModule.items}}" wx:key="*this">
+          <view class="module-dot"></view>
+          <view class="module-text">{{item}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="section-header">
+      <view class="section-kicker">Practice Cases</view>
+      <view class="section-title">典型应用场景</view>
+    </view>
+
+    <view class="case-grid">
+      <view class="case-card" wx:for="{{cases}}" wx:key="title">
+        <view class="case-title">{{item.title}}</view>
+        <view class="case-desc">{{item.desc}}</view>
+      </view>
+    </view>
+
+    <view class="section-header">
+      <view class="section-kicker">Assessment</view>
+      <view class="section-title">课程考核方式</view>
+    </view>
+
+    <view class="assessment-panel">
+      <view class="assessment-chip" wx:for="{{assessments}}" wx:key="*this">{{item}}</view>
+    </view>
+
+    <view class="section-header">
+      <view class="section-kicker">Expected Results</view>
+      <view class="section-title">预期成果</view>
+    </view>
+
+    <view class="outcome-panel">
+      <view class="outcome-item" wx:for="{{outcomes}}" wx:key="*this">
+        <view class="outcome-index">0{{index + 1}}</view>
+        <view class="outcome-text">{{item}}</view>
+      </view>
+    </view>
+
+    <button class="back-btn" bindtap="goBackHome">返回首页</button>
+  </view>
+</scroll-view>

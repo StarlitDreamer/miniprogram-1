@@ -1,0 +1,25 @@
+page {
+  min-height: 100%;
+  background: #08111f;
+  color: #f3f7ff;
+  font-family: 'Trebuchet MS', 'Avenir Next', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+
+view,
+text,
+button,
+scroll-view {
+  box-sizing: border-box;
+}
+
+button {
+  margin: 0;
+  padding: 0;
+  line-height: 1;
+  border: 0;
+  background: transparent;
+}
+
+button::after {
+  border: none;
+}

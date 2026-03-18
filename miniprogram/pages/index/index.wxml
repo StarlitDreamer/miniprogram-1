@@ -1,0 +1,93 @@
+<navigation-bar title="低空经济 × 职业教育" back="{{false}}" color="#F4F7FF" background="#08111F"></navigation-bar>
+<scroll-view class="scrollarea" scroll-y type="list">
+  <view class="page-shell">
+    <view class="hero-card">
+      <view class="hero-glow hero-glow-1"></view>
+      <view class="hero-glow hero-glow-2"></view>
+      <view class="hero-badge">课程设计主题</view>
+      <view class="hero-title">低空经济在职业教育上的应用</view>
+      <view class="hero-desc">
+        以产业新赛道带动专业升级，把无人机、低空数据和项目调度转化为职业院校可落地的课程模块、实训任务与就业通道。
+      </view>
+
+      <view class="stats-row">
+        <view class="stat-card" wx:for="{{heroStats}}" wx:key="label">
+          <view class="stat-value">{{item.value}}</view>
+          <view class="stat-label">{{item.label}}</view>
+        </view>
+      </view>
+
+      <view class="hero-actions">
+        <button class="primary-btn" bindtap="openPlanPage">查看培养方案</button>
+        <button class="ghost-btn" bindtap="showTopicIntro">选题说明</button>
+      </view>
+    </view>
+
+    <view class="section-header">
+      <view class="section-kicker">Why This Topic</view>
+      <view class="section-title">为什么这个题目适合职业教育课程设计</view>
+    </view>
+
+    <view class="value-grid">
+      <view class="value-card" wx:for="{{valueCards}}" wx:key="title">
+        <view class="value-title">{{item.title}}</view>
+        <view class="value-desc">{{item.desc}}</view>
+      </view>
+    </view>
+
+    <view class="section-header">
+      <view class="section-kicker">Talent Route</view>
+      <view class="section-title">岗位导向的人才培养路径</view>
+    </view>
+
+    <view class="tab-row">
+      <view
+        wx:for="{{roleTabs}}"
+        wx:key="key"
+        class="tab-chip {{activeRoleKey === item.key ? 'tab-chip-active' : ''}}"
+        data-key="{{item.key}}"
+        bindtap="switchRole"
+      >
+        {{item.title}}
+      </view>
+    </view>
+
+    <view class="profile-card">
+      <view class="profile-title-row">
+        <view class="profile-title">{{activeRole.name}}</view>
+        <view class="profile-tag">{{activeRole.tag}}</view>
+      </view>
+      <view class="profile-focus">{{activeRole.focus}}</view>
+
+      <view class="subsection-title">核心课程</view>
+      <view class="chip-list">
+        <view class="mini-chip" wx:for="{{activeRole.courses}}" wx:key="*this">{{item}}</view>
+      </view>
+
+      <view class="subsection-title">项目任务</view>
+      <view class="task-list">
+        <view class="task-item" wx:for="{{activeRole.tasks}}" wx:key="*this">
+          <view class="task-dot"></view>
+          <view class="task-text">{{item}}</view>
+        </view>
+      </view>
+
+      <view class="outcome-box">
+        <view class="outcome-label">毕业画像</view>
+        <view class="outcome-text">{{activeRole.outcome}}</view>
+      </view>
+    </view>
+
+    <view class="section-header">
+      <view class="section-kicker">Teaching Highlights</view>
+      <view class="section-title">设计亮点</view>
+    </view>
+
+    <view class="highlight-panel">
+      <view class="highlight-item" wx:for="{{highlights}}" wx:key="*this">
+        <view class="highlight-index">0{{index + 1}}</view>
+        <view class="highlight-text">{{item}}</view>
+      </view>
+    </view>
+  </view>
+</scroll-view>
